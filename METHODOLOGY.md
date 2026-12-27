@@ -1,4 +1,6 @@
-# Methodology, observations and limitations
+# Methodology, observations and limitations (Version 1)
+
+Corrections are in [VERSION2.md](VERSION2.md).
 
 ## Cleaning and transformation in the original notebook
 The workbook's loaded table has 46,411 rows and 16 columns. Transformations are light: filter to Florida, label other states as "United States", keep numeric columns for correlation, and skip map rows without coordinates or an overall rate. There is no missing-value recoding.

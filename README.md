@@ -12,14 +12,22 @@ Python, pandas, NumPy, Matplotlib, Seaborn, Folium, DataCamp DataLab.
 ## My contribution and AI assistance
 I built the notebook analysis. AI use during the original notebook was not documented. The limitations review in METHODOLOGY.md was added with AI assistance in December 2026 and is **not** part of my original observations.
 
-## Read this before using any chart
-The value `-1` appears to mean "rate not reported," and the notebook plots it as a real rate. This creates the large bar near zero nationally (about 20,000 of 46,411 schools) and distorts the Florida comparison and correlations.
+## Two versions
+- **Version 1** is my original exploratory analysis, preserved unchanged.
+- **Version 2** corrects a data-quality error: Version 1 plotted `-1` (inferred to mean "not reported") as a real rate, which badly distorted the state comparison and correlations. See [VERSION2.md](VERSION2.md).
+
+Use Version 2 for any finding.
 
 ## Technical evidence
-![Florida school map](output-florida-map.png)
+Version 2 map:
+
+![Florida school map, Version 2](v2-florida-map.png)
 
 | File | Content |
 |---|---|
+| [measles_v1_original.ipynb](measles_v1_original.ipynb) | Original notebook with saved outputs (Version 1) |
+| [v1-geographic-heatmap-export.html](v1-geographic-heatmap-export.html) | Earlier heat map export from the workspace; its code is not in the notebook and it includes `-1` values. Download to view |
+| [VERSION2.md](VERSION2.md), [v2_measles_analysis.py](v2_measles_analysis.py) | Corrected analysis, findings and QA lesson |
 | [measles_analysis.py](measles_analysis.py) | Original notebook code, transcribed unchanged |
 | [METHODOLOGY.md](METHODOLOGY.md) | Methods, observations and limitations |
 | [output-us-histogram.png](output-us-histogram.png) | National distribution |
