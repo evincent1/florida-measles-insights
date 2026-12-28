@@ -2,7 +2,7 @@
 
 | Type | Status | Data | Public release |
 |---|---|---|---|
-| Independent analytics project | Exploratory analysis | Public WSJ dataset (CC BY-SA 4.0), not stored here | Candidate, after owner review |
+| Independent analytics project | Exploratory analysis | Public WSJ dataset (CC BY-SA 4.0), not stored here | Not yet released |
 
 ## Overview and objectives
 Independent exploratory analysis of school-level vaccination coverage, focused on Florida: distributions, a Florida comparison, a correlation heatmap and a school map. Florida records carry an overall vaccination rate only, with no measles-specific (MMR) rate, so this is not a measles-coverage analysis for Florida. It is **descriptive only**. It does not predict or explain any outbreak, and it references no later events.
