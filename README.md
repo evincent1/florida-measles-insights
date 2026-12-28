@@ -1,7 +1,11 @@
 # Florida Measles Insights
 
+| Type | Status | Data | Public release |
+|---|---|---|---|
+| Independent analytics project | Exploratory analysis | Public WSJ dataset (CC BY-SA 4.0), not stored here | Candidate, after owner review |
+
 ## Overview and objectives
-Independent exploratory analysis of school-level vaccination coverage, focused on Florida: distributions, a Florida comparison, a correlation heatmap and a school map. It is **descriptive only**. It does not predict or explain any outbreak, and it references no later events.
+Independent exploratory analysis of school-level vaccination coverage, focused on Florida: distributions, a Florida comparison, a correlation heatmap and a school map. Florida records carry an overall vaccination rate only, with no measles-specific (MMR) rate, so this is not a measles-coverage analysis for Florida. It is **descriptive only**. It does not predict or explain any outbreak, and it references no later events.
 
 ## Data source and attribution
 School vaccination data compiled by The Wall Street Journal (Dylan Moriarty, Taylor Umlauf, Brianna Abbot): https://github.com/WSJ/measles-data, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Florida rates are for 2018-19. The dataset is not copied here. Map tiles: © OpenStreetMap contributors.
@@ -36,7 +40,7 @@ Version 2 map:
 | [output-correlation-heatmap.png](output-correlation-heatmap.png) | Correlation heatmap |
 
 ## How to run
-Download `measles.csv` from the source to `data/`, check the file name and columns match, then `pip install -r requirements.txt` and run the cells in a notebook. This repository copy has not been re-run against a fresh download.
+Download `measles.csv` from the source to `data/`, check the file name and columns match, then `pip install -r requirements.txt` and run the cells in a notebook. This repository copy has not been re-run against a fresh download. `measles_analysis.py` is a transcription of notebook cells and runs only in a notebook; use `v2_measles_analysis.py` as a script. Versions in `requirements.txt` were tested with Python 3.13.
 
 ## Links
 - [Original DataCamp workspace](https://www.datacamp.com/datalab/w/e2970261-68d3-4695-a04f-c147e9e3a5f2) (viewable by anyone with the link)

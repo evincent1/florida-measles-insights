@@ -5,7 +5,9 @@ Input: all-measles-rates.csv + individual-states/florida.csv from https://github
 Run: python v2_measles_analysis.py path/to/measles.csv
 """
 import sys
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,7 +22,8 @@ df[rate_cols] = df[rate_cols].replace(-1, np.nan)          # -1 = missing-value 
 for c in ["xmed", "xper", "xrel"]:
     print(f"{c}: {(df[c] > 100).sum()} values above 100%, set to missing")
     df.loc[df[c] > 100, c] = np.nan
-assert df[rate_cols].stack().dropna().between(0, 100).all()
+if not df[rate_cols].stack().dropna().between(0, 100).all():
+    raise ValueError("vaccination rates outside 0-100 after cleaning")
 
 # 2. Reporting completeness by state
 comp = df.groupby("state").agg(schools=("name", "size"), mmr_reported=("mmr", "count"),
@@ -51,38 +54,51 @@ print(f"Florida red points: V1={int((raw[raw.state=='Florida'].overall < 90).sum
       f"V2={int((fl.overall < 90).sum())}")
 
 def save(name):
-    plt.tight_layout(); plt.savefig(name, dpi=120); plt.close()
+    plt.tight_layout()
+    plt.savefig(name, dpi=120)
+    plt.close()
 
 bins = np.arange(0, 102, 2)
 plt.figure(figsize=(10, 6))
 plt.hist(df.overall.dropna(), bins=bins, color="#c0392b")
 plt.title(f"Overall vaccination rate, reported values only (n={df.overall.count():,})")
-plt.xlabel("Overall rate (%)"); plt.ylabel("Schools"); save("v2-national-histogram.png")
+plt.xlabel("Overall rate (%)")
+plt.ylabel("Schools")
+save("v2-national-histogram.png")
 
 plt.figure(figsize=(10, 6))
 plt.hist(fl.overall, bins=bins, color="#1f4e9c")
 plt.title(f"Florida overall vaccination rate (n={len(fl):,})")
-plt.xlabel("Overall rate (%)"); plt.ylabel("Schools"); save("v2-florida-histogram.png")
+plt.xlabel("Overall rate (%)")
+plt.ylabel("Schools")
+save("v2-florida-histogram.png")
 
 plt.figure(figsize=(10, 6))
 plt.hist(fl.overall, bins=bins, density=True, alpha=.7, color="#1f4e9c", label="Florida")
 plt.hist(oth.overall, bins=bins, density=True, alpha=.5, color="#c0392b",
          label="Other states reporting an overall rate")
-plt.title("Florida vs other reporting states"); plt.xlabel("Overall rate (%)")
-plt.ylabel("Density"); plt.legend(); save("v2-florida-vs-others.png")
+plt.title("Florida vs other reporting states")
+plt.xlabel("Overall rate (%)")
+plt.ylabel("Density")
+plt.legend()
+save("v2-florida-vs-others.png")
 
 cols = ["enroll", "mmr", "overall", "xmed", "xper", "xrel"]
-d = df[cols].copy(); d.loc[d.enroll <= 0, "enroll"] = np.nan
+d = df[cols].copy()
+d.loc[d.enroll <= 0, "enroll"] = np.nan
 corr = d.corr(min_periods=30)
 plt.figure(figsize=(8, 6.5))
-plt.imshow(corr, cmap="coolwarm", vmin=-1, vmax=1); plt.colorbar()
-plt.xticks(range(6), cols); plt.yticks(range(6), cols)
+plt.imshow(corr, cmap="coolwarm", vmin=-1, vmax=1)
+plt.colorbar()
+plt.xticks(range(6), cols)
+plt.yticks(range(6), cols)
 for i in range(6):
     for j in range(6):
         v = corr.iat[i, j]
         plt.text(j, i, "n/a" if pd.isna(v) else f"{v:.2f}", ha="center", va="center", fontsize=9,
                  color="white" if abs(v) > 0.7 else "black")
-plt.title("Pairwise correlations, reported values only"); save("v2-correlation.png")
+plt.title("Pairwise correlations, reported values only")
+save("v2-correlation.png")
 print(corr.round(2).to_string())
 
 # Map: reject coordinates outside Florida's bounding box
@@ -99,4 +115,5 @@ if {"lat", "lng"} <= set(fl_all.columns):
     ax.set_aspect(1 / np.cos(np.radians(28)))
     ax.set(title="Florida schools by overall vaccination rate, 2018-19",
            xlabel="Longitude", ylabel="Latitude")
-    ax.legend(loc="lower left"); save("v2-florida-map.png")
+    ax.legend(loc="lower left")
+    save("v2-florida-map.png")
