@@ -1,0 +1,6 @@
+line-length = 120
+# Original notebook work is preserved unchanged and is not linted.
+extend-exclude = ["measles_analysis.py", "*.ipynb"]
+
+[lint]
+select = ["E", "F", "W", "B", "S"]

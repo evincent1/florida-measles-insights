@@ -1,5 +1,6 @@
-pandas
-numpy
-matplotlib
-seaborn
-folium
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+seaborn==0.13.2
+folium==1.0.0
+pillow==13.0.0  # CVE-2026-137940: fix is 13.1.0, not yet available; ImageMath is not used here
