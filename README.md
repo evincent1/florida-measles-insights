@@ -51,4 +51,4 @@ This documentation was organized with AI assistance (Claude) in December 2026 fr
 
 ## Presentation files
 
-[PowerPoint](presentations/florida-measles-insights-executive-presentation.pptx) | [PDF](presentations/florida-measles-insights-executive-presentation.pdf) | [Folder](presentations/)
+[PowerPoint](presentations/florida-measles-insights-presentation.pptx) | [PDF](presentations/florida-measles-insights-presentation.pdf) | [Folder](presentations/)
